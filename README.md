@@ -1,61 +1,148 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Laravel React Todo Application
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Modern Todo alkalmazás Laravel backend és React frontend (Inertia.js) használatával.
 
-## About Laravel
+## A Projektről
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+Ez egy teljes körű Todo kezelő alkalmazás, amely modern web technológiákat használ:
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+-   **Backend**: Laravel 11
+-   **Frontend**: React 18 + Inertia.js
+-   **Styling**: Tailwind CSS
+-   **Adatbázis**: SQLite/MySQL
+-   **Authentication**: Laravel Breeze
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Funkciók
 
-## Learning Laravel
+### ✅ Alap CRUD műveletek
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+-   Todo létrehozása
+-   Todo szerkesztése
+-   Todo törlése
+-   Todo lista megjelenítése
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+### 🎯 Speciális funkciók
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+-   **Fontossági szintek**: Alacsony, Közepes, Magas
+-   **Határidő kezelés**: Opcionális due_date mező
+-   **Állapot váltás**: Kész/Folyamatban checkbox-szal
+-   **Modal-alapú UX**: Létrehozás és szerkesztés modal ablakokban
+-   **Törlés megerősítés**: ConfirmationModal komponenssel
 
-## Laravel Sponsors
+### 🎨 UI/UX jellemzők
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+-   Reszponzív design
+-   Dark mode támogatás
+-   Színkódolt prioritások
+-   Smooth animációk és átmenetek
+-   Felhasználóbarát modal-ok
 
-### Premium Partners
+## Telepítés
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+### Előfeltételek
 
-## Contributing
+-   PHP 8.2+
+-   Composer
+-   Node.js 18+
+-   npm/yarn
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### Lépések
 
-## Code of Conduct
+1. **Repository klónozása**
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```bash
+git clone <repository-url>
+cd Laravel-React-Todo
+```
 
-## Security Vulnerabilities
+2. **Backend telepítés**
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```bash
+composer install
+cp .env.example .env
+php artisan key:generate
+```
 
-## License
+3. **Adatbázis beállítása**
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```bash
+php artisan migrate
+php artisan db:seed
+```
+
+4. **Frontend telepítés**
+
+```bash
+npm install
+```
+
+5. **Fejlesztői szerver indítása**
+
+```bash
+# Terminal 1: Laravel szerver
+php artisan serve
+
+# Terminal 2: Vite dev szerver
+npm run dev
+```
+
+## Használat
+
+1. **Regisztráció/Bejelentkezés**: `/register` vagy `/login`
+2. **Todo lista**: Az alkalmazás főoldala automatikusan a todo listát jeleníti meg
+3. **Új todo**: "+ Új Todo" gomb → modal ablak nyílik
+4. **Szerkesztés**: Todo elem mellett "✏️ Szerkesztés" gomb
+5. **Törlés**: Todo elem mellett "🗑️ Törlés" gomb → megerősítő modal
+6. **Állapot váltás**: Checkbox kattintásával kész/folyamatban
+
+## Projekt Struktúra
+
+### Backend (Laravel)
+
+```
+app/
+├── Http/Controllers/
+│   └── TodoController.php      # Todo CRUD műveletek
+├── Models/
+│   └── Todo.php               # Todo Eloquent model
+database/
+├── migrations/
+│   └── *_create_todos_table.php
+└── seeders/
+    └── TodoSeeder.php
+```
+
+### Frontend (React)
+
+```
+resources/js/
+├── Components/
+│   ├── TodoItem.jsx           # Egy todo elem megjelenítése
+│   ├── TodoForm.jsx           # Todo létrehozás/szerkesztés form
+│   ├── Modal.jsx              # Base modal komponens
+│   └── ConfirmationModal.jsx  # Törlés megerősítő modal
+├── Pages/
+│   └── Todos/
+│       └── Index.jsx          # Todo lista oldal
+└── Layouts/
+    └── AuthenticatedLayout.jsx
+```
+
+## Fejlesztési Tapasztalatok
+
+Ez a projekt tanulási célból készült, fókuszban:
+
+-   Laravel + React (Inertia.js) integráció
+-   Modern React patterns (hooks, komponens kompozíció)
+-   Tailwind CSS styling
+-   Modal-alapú UX tervezés
+-   CRUD műveletek best practices
+
+## Technológiai Stack
+
+-   **Laravel 11**: Backend API és routing
+-   **Inertia.js**: SPA-szerű élmény szerveroldali routing-gal
+-   **React 18**: Modern frontend library
+-   **Tailwind CSS**: Utility-first CSS framework
+-   **Vite**: Modern build tool
+-   **SQLite**: Fejlesztési adatbázis
